@@ -113,12 +113,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     hyphens: auto;
   }
 
-  /* Banner */
+  /* Banner (print-safe: plain white background with navy left accent) */
   .banner {
-    background-color: var(--navy-primary);
-    color: #FFFFFF;
-    border-radius: 4pt;
-    padding: 14pt 16pt;
+    background-color: #FFFFFF;
+    border: 0.6pt solid var(--border-gray);
+    border-left: 4pt solid var(--navy-primary);
+    border-radius: 3pt;
+    padding: 12pt 16pt;
     margin-bottom: 10pt;
   }
 
@@ -128,7 +129,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     font-weight: 700;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: #CBD9EC;
+    color: var(--slate-accent);
     margin-bottom: 4pt;
   }
 
@@ -137,20 +138,21 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     font-size: 17.5pt;
     font-weight: 700;
     line-height: 1.22;
-    color: #FFFFFF;
+    color: var(--navy-primary);
     margin-bottom: 6pt;
   }
 
   .banner-subtitle {
     font-size: 10pt;
     line-height: 1.38;
-    color: #E8EFF7;
+    color: var(--text-muted);
   }
 
   /* Metadata Box */
   .metadata-box {
-    background-color: var(--soft-bg);
-    border: 0.5pt solid var(--border-gray);
+    background-color: #FFFFFF;
+    border: 0.6pt solid var(--border-gray);
+    border-left: 2.5pt solid var(--text-muted);
     border-radius: 3pt;
     padding: 7pt 12pt;
     font-size: 9.2pt;
@@ -201,14 +203,15 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     page-break-after: avoid;
   }
 
-  /* Inline code pill */
+  /* Inline code pill (print-safe: thin border, no ink fill) */
   code.pill {
     font-family: "Consolas", "Courier New", monospace;
     font-size: 8.8pt;
-    background-color: var(--code-bg);
-    padding: 1pt 3.5pt;
+    background-color: #FFFFFF;
+    border: 0.5pt solid var(--border-gray);
+    padding: 0.5pt 3.5pt;
     border-radius: 2pt;
-    color: var(--text-dark);
+    color: var(--navy-primary);
   }
 
   code.plain {
@@ -231,20 +234,21 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     margin-bottom: 0;
   }
 
-  /* Callout boxes */
+  /* Callout boxes (print-safe: plain white background with colored borders) */
   .notebox, .warmbox {
+    background-color: #FFFFFF;
     border-radius: 2pt;
     padding: 8pt 10pt;
     margin: 8pt 0 10pt 0;
   }
 
   .notebox {
-    background-color: var(--soft-bg);
+    border: 0.5pt solid var(--border-gray);
     border-left: 3pt solid var(--slate-accent);
   }
 
   .warmbox {
-    background-color: var(--warm-bg);
+    border: 0.5pt solid #E2D5B5;
     border-left: 3pt solid var(--warm-border);
   }
 
@@ -268,9 +272,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     margin-bottom: 0;
   }
 
-  /* Exercise box */
+  /* Exercise box (print-safe: plain white background with green border & title rule) */
   .exercisebox {
-    background-color: var(--exercise-bg);
+    background-color: #FFFFFF;
     border: 0.6pt solid var(--exercise-border);
     border-left: 3.5pt solid var(--exercise-border);
     border-radius: 3pt;
@@ -279,8 +283,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   }
 
   .exercisebox-title {
-    background-color: var(--exercise-border);
-    color: #FFFFFF;
+    background-color: #FFFFFF;
+    color: var(--exercise-border);
+    border-bottom: 0.8pt solid var(--exercise-border);
     font-size: 10.5pt;
     font-weight: 700;
     padding: 6pt 11pt;
@@ -309,34 +314,31 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   }
 
   table.academic-table thead th {
-    background-color: var(--navy-primary);
-    color: #FFFFFF;
+    background-color: #FFFFFF;
+    color: var(--navy-primary);
     font-weight: 700;
     text-align: left;
     padding: 5.5pt 7pt;
-    border-top: 1pt solid var(--navy-primary);
-    border-bottom: 0.8pt solid var(--navy-primary);
+    border-top: 1.5pt solid var(--navy-primary);
+    border-bottom: 0.9pt solid var(--navy-primary);
   }
 
   table.academic-table.in-box thead th {
-    background-color: rgba(27, 54, 93, 0.10);
-    color: var(--text-dark);
-    border-top: 0.8pt solid var(--navy-primary);
-    border-bottom: 0.6pt solid var(--navy-primary);
+    background-color: #FFFFFF;
+    color: var(--navy-primary);
+    border-top: 1pt solid var(--navy-primary);
+    border-bottom: 0.7pt solid var(--navy-primary);
   }
 
   table.academic-table tbody td {
     padding: 5pt 7pt;
     vertical-align: top;
     text-align: left;
-  }
-
-  table.academic-table:not(.in-box) tbody tr:nth-child(even) {
-    background-color: var(--soft-bg);
+    border-bottom: 0.4pt solid #E2E8F0;
   }
 
   table.academic-table tbody tr:last-child td {
-    border-bottom: 1pt solid var(--navy-primary);
+    border-bottom: 1.2pt solid var(--navy-primary);
   }
 
   /* Math blocks */
