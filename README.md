@@ -47,3 +47,4 @@ python scripts/md_to_pdf.py notes.md -o notes.pdf --save-html notes.html
 - `> **Title:** ...`: Blue note callout box (or amber warning box for `padanan` / `peringatan` / `warning` / `perhatian`)
 - `$...$` and `$$...$$` (including `aligned`, `pmatrix`, `\underbrace`, etc.): Rendered offline via bundled KaTeX
 - Markdown tables (`| ... |`): Styled full-width academic tables with alternating row shading
+- `<!-- pagebreak -->` or `<div style="page-break-before: always;"></div>`: Explicit page break directive

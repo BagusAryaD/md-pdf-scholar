@@ -504,6 +504,15 @@ def convert_blocks(lines: List[str], in_box: bool = False) -> str:
             i += 1
             continue
 
+        # Explicit page break directive
+        if (
+            re.match(r'^<div\s+style=["\']page-break-before:\s*always;?["\']\s*>\s*</div>$', stripped, re.IGNORECASE)
+            or re.match(r'^<!--\s*pagebreak\s*-->$', stripped, re.IGNORECASE)
+        ):
+            out.append('<div style="page-break-before: always; break-before: page;"></div>')
+            i += 1
+            continue
+
         # Display math block $$ ... $$
         if stripped.startswith("$$"):
             if stripped.endswith("$$") and len(stripped) > 4:

@@ -45,6 +45,7 @@ python scripts/md_to_pdf.py <input.md> -o <output.pdf>
 - Blockquotes (`> **Judul:** ...`): Rendered as a blue `notebox`, or amber `warmbox` if the title contains `padanan`, `peringatan`, `warning`, or `perhatian`.
 - Inline math (`$...$`) and display math (`$$...$$`, including `\begin{aligned}...\end{aligned}`, matrices, `\underbrace`, etc.): Passed verbatim to offline KaTeX (`\Cov`, `\Var`, `\diag` macros pre-configured).
 - Markdown tables (`| ... |`): Rendered as styled academic tables with alternating row shading.
+- Explicit page breaks (`<!-- pagebreak -->` or `<div style="page-break-before: always;"></div>`): Forces a page break before the following content.
 
 ## Gotchas
 
